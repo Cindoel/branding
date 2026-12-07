@@ -5,7 +5,9 @@
 - **Name:** Cindul
 - **Handle:** @gravel_cindul
 - **What I do, in one sentence:** Gowes gravel buat fun, nelusurin jalan & tanjakan tanpa rencana pasti. Share setup sepeda & info riding. TIDAK share rute/GPX.
-- **Who I am talking to:** riders in my local area (gravel, MTB and road riders who join group rides and look for new routes nearby)
+- **Location:** Bandung Barat
+- **The bike:** TOTO XTRM, my gravel bike, named "TOTO" on purpose as a recurring character/brand. Mention TOTO by name in scripts and captions.
+- **Who I am talking to:** riders in Bandung Barat / Bandung area (gravel, MTB and road riders who join group rides and look for new routes nearby)
 - **What I sell:** nothing yet. Goal is to grow as a creator: community first, brand deals later.
 - **Language:** Bahasa Indonesia, casual and spoken (how riders talk at the warung after a ride). Keep common cycling terms as they are (gravel, groupride, tubeless, elevation, dll).
 

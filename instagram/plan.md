@@ -21,6 +21,11 @@ Jam posting jauh kurang penting dibanding 2 detik pertama video.
 - Min: hasil Strava + "reel-nya nanti malem"
 
 ## Engagement 20 menit/hari, SEBELUM posting (isi sendiri, 10 akun)
-- 5 reach: akun gravel/gowes Indonesia yang besar yang sering kamu tonton. Komen di awal, sebelum ratusan komen.
+- 5 reach (komen di awal, sebelum ratusan komen):
+  - @dea.novella
+  - @chinktwins
+  - @goweshappy
+  - @ddewdip
+  - @mamnull
 - 3 peers: akun gravel Bandung yang ukurannya mirip (100–2k followers). Cari lewat lokasi "Gunung Hawu", "Situ Ciburuy", dan tagar #gravelbandung #gowesbandung.
 - 2 brand: bike shop / brand part di Bandung (buat brand deal nanti). Komen berminggu-minggu, jangan pitching di komen.

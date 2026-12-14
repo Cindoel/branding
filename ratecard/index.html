@@ -32,6 +32,9 @@ h1{font-size:clamp(56px,9vw,120px)}
 .card .who{font-size:14px;font-weight:700;align-self:flex-start;background:var(--ink);color:var(--bg);padding:2px 8px}
 .card.best .who{background:#111311;color:var(--lime)}
 .price{font-size:clamp(40px,4.6vw,54px)}
+.disc{display:flex;align-items:center;gap:10px;font-size:16px;margin-bottom:-6px}
+.disc s{color:var(--soft)}
+.disc b{background:#e8452c;color:#fff;padding:2px 8px}
 .price small{font-family:Inter,sans-serif;font-size:18px;font-weight:700;margin-right:4px;vertical-align:top}
 .card ul{margin:0;padding-left:18px}
 .card li{margin-bottom:4px}
@@ -118,9 +121,9 @@ const pk=[
  ['1 Reels','@cindul47','500.000',['Review atau test produk','Hook + cover sesuai gaya akun','Caption dengan tag brand'],0],
  ['Reels + Story','@cindul47','650.000',['1 Reels review/test','3 frame Story pendukung','Repost Reels ke Story'],1],
  ['Collab gravel','@gravel_cindul × @cindul47','650.000',['Khusus sepeda & gear gowes','1 Reels tayang di dua akun','3 frame Story'],0],
- ['Liputan event','@cindul47','1.000.000',['Pre-race: persiapan & latihan','Race day: 1 Reels','Recap + Story selama event'],0]
+ ['Liputan event','@cindul47','900.000',['Pre-race: persiapan & latihan','Race day: 1 Reels','Recap + Story selama event'],0,'1.000.000']
 ];
-document.getElementById('pk').innerHTML=pk.map(p=>`<div class="card${p[4]?' best':''}"><span class="who">${p[1]}</span><h3>${p[0]}</h3><div class="price"><small>Rp</small>${p[2]}</div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('pk').innerHTML=pk.map(p=>`<div class="card${p[4]?' best':''}"><span class="who">${p[1]}</span><h3>${p[0]}</h3>${p[5]?`<div class="disc"><s>Rp${p[5]}</s><b>Diskon 10%</b></div>`:''}<div class="price"><small>Rp</small>${p[2]}</div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 }
 </script>
 </body>

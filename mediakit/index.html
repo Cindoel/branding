@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media kit Cindul</title>
+<meta name="claude:search" content="Media kit satu halaman untuk kreator lari dan gravel ride: angka performa Instagram, demografi audiens, konten teratas, brand yang pernah diajak kolaborasi, layanan dan kontak. Tampilan bergaya cover Reels dengan blok hijau stabilo, huruf condensed tebal dan kartu cover gelap. Juga disebut rate card, creator profile atau influencer one-pager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121410);--ink:light-dark(#111311,#f1f3ec);--soft:light-dark(#5b6058,#a9ae9f);--line:light-dark(#e4e6de,#2a2d26);--panel:light-dark(#f3f5ec,#1b1e18);--lime:#d4f23c;--char:#1a1c19;--yel:#ffd43b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.num,.cv b{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:6px}
+p{margin:0}
+.sub{color:var(--soft);margin-bottom:24px;max-width:62ch}
+
+.hero{background:var(--lime);color:#111311}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font-size:clamp(64px,11vw,148px);letter-spacing:.5px}
+.role{font-size:clamp(18px,2vw,22px);font-weight:700;margin:10px 0 18px}
+.bio{display:inline-block;background:#fff;padding:10px 14px;font-weight:500;box-shadow:4px 4px 0 #111311;margin-bottom:20px}
+.handles{display:flex;flex-wrap:wrap;gap:8px}
+.handles span{background:#111311;color:var(--lime);padding:6px 12px;font-weight:700;font-size:15px}
+.covers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cv{aspect-ratio:9/16;border-radius:10px;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;background:linear-gradient(170deg,#3b4237,#121410);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cv:nth-child(2){transform:translateY(-18px);background:linear-gradient(170deg,#2f4a3a,#0f1a13)}
+.cv:nth-child(3){background:linear-gradient(170deg,#444a52,#14161a)}
+.cv small{display:block;margin-bottom:6px;font-size:10px;opacity:.8;font-weight:700}
+.cv b{font-size:clamp(22px,3.3vw,42px)}
+.cv b i{font-style:normal;color:var(--lime);display:block}
+.cv .tag{align-self:flex-start;background:#fff;color:#111;font-weight:700;font-size:12px;padding:3px 7px;margin-top:6px;box-shadow:3px 3px 0 var(--yel)}
+.cv .v{display:flex;align-items:center;gap:6px;font-weight:700;font-size:15px}
+.cv svg{width:16px;height:16px}
+
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:3px solid var(--ink)}
+.st{padding:18px 16px 4px 0;border-right:1px solid var(--line);padding-left:16px}
+.st:first-child{padding-left:0}.st:last-child{border-right:0}
+.num{font-size:clamp(40px,5.5vw,68px)}
+.st p{color:var(--soft);font-size:15px}
+.up{display:inline-block;background:var(--lime);color:#111311;font-weight:700;font-size:13px;padding:1px 6px;margin-top:6px}
+
+.aud{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.aud h3{font-size:17px;margin:0 0 12px}
+.row{margin-bottom:12px}
+.row div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:4px}
+.row div b{font-variant-numeric:tabular-nums}
+.bar{height:12px;background:var(--panel)}
+.bar span{display:block;height:100%;background:var(--ink)}
+.row.hi .bar span{background:var(--lime);box-shadow:inset 0 0 0 1px #9fbb1d}
+.gender{display:flex;height:56px;margin-bottom:10px}
+.gender div{display:flex;align-items:flex-end;padding:8px;font-weight:700;color:#111311}
+.gender div:first-child{background:var(--lime)}
+.gender div:last-child{background:var(--ink);color:var(--bg)}
+
+.alt{background:var(--panel)}
+.top .row div span{font-weight:500}
+.top .row{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+.kind{color:var(--soft);font-size:13px;font-weight:500}
+.top .bar{height:22px;background:transparent}
+.top .bar span{background:var(--ink)}
+.top .row.hi .bar span{background:var(--lime)}
+.note{margin-top:18px;font-weight:500;max-width:70ch}
+.note mark{background:var(--lime);color:#111311;padding:0 4px}
+
+.brands{display:flex;flex-wrap:wrap;gap:12px}
+.brands span{font-family:Anton,Impact,sans-serif;font-size:clamp(26px,3.4vw,40px);border:3px solid var(--ink);padding:6px 18px}
+
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.svc div{background:var(--bg);border:1px solid var(--line);padding:18px}
+.svc h3{font-size:18px;margin:0 0 6px}
+.svc p{color:var(--soft);font-size:15px}
+
+.contact{background:var(--char);color:#f1f3ec}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+.contact h2{font-size:clamp(40px,6vw,76px);color:var(--lime)}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.mail a{color:#fff;font-size:clamp(18px,2.4vw,26px);font-weight:700;word-break:break-all}
+button{font:700 15px Inter,sans-serif;min-height:44px;padding:0 18px;border:0;background:var(--lime);color:#111311;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.contact ul{list-style:none;padding:0;margin:0;font-size:17px}
+.contact li{padding:8px 0;border-bottom:1px solid #33372f}
+.contact li b{color:var(--lime)}
+.src{color:#9aa08f;font-size:13px;margin-top:28px}
+
+@media(max-width:860px){
+ .hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .st:nth-child(2){border-right:0}.st:nth-child(3){padding-left:0}
+ .aud{grid-template-columns:minmax(0,1fr)}
+ .svc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px){.svc{grid-template-columns:minmax(0,1fr)}.cv:nth-child(2){transform:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap">
+  <div>
+   <h1>CINDUL</h1>
+   <p class="role">Kreator lari &amp; gravel ride · Bandung</p>
+   <p class="bio">ASN : Anak Strava Nich. AMERicano nomer hiji.</p>
+   <div class="handles"><span>@cindul47</span><span>@gravel_cindul</span></div>
+  </div>
+  <div class="covers" id="covers"></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap">
+  <h2>26,5 ribu views dalam 30 hari</h2>
+  <p class="sub">Jangkauan tumbuh cepat dan sudah melampaui jumlah followers. Audiens Story aktif dan setia.</p>
+  <div class="stats" id="stats"></div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Konten kolaborasi justru paling banyak ditonton</h2>
+  <p class="sub">Konten teratas @cindul47 berdasarkan views, 30 hari terakhir.</p>
+  <div class="top" id="top"></div>
+  <p class="note">Dua konten teratas adalah liputan event <mark>EVL Run × Ventela</mark>. Konten gravel tayang di dua akun sekaligus lewat Collab.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Perempuan 25–34 tahun, Bandung &amp; Jakarta</h2>
+  <p class="sub">Siapa yang menonton konten @cindul47.</p>
+  <div class="aud">
+   <div>
+    <h3>Gender</h3>
+    <div class="gender"><div style="width:63.6%">Perempuan 63,6%</div><div style="width:36.4%">Pria 36,4%</div></div>
+   </div>
+   <div><h3>Usia</h3><div id="age"></div></div>
+   <div><h3>Kota teratas</h3><div id="city"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <h2>Pernah kolaborasi dengan</h2>
+  <p class="sub">Liputan event, test gear dan konten produk.</p>
+  <div class="brands"><span>G-SHOCK</span><span>VENTELA</span><span>EVL RUN</span><span>EVOSTRIPS</span></div>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2>Yang bisa dikerjakan bareng</h2>
+  <p class="sub">Rate card dikirim sesuai format dan kebutuhan brand.</p>
+  <div class="svc" id="svc"></div>
+ </div>
+</section>
+
+<footer class="band contact">
+ <div class="wrap">
+  <div>
+   <h2>Gas collab?</h2>
+   <div class="mail"><a id="mail" href="mailto:cepindul@gmail.com">cepindul@gmail.com</a><button id="copy" type="button">Salin email</button></div>
+  </div>
+  <ul>
+   <li><b>DM</b> · Instagram @cindul47</li>
+   <li><b>Gravel</b> · Instagram @gravel_cindul</li>
+   <li><b>Link</b> · lnk.bio/cindul</li>
+  </ul>
+ </div>
+ <p class="wrap src">Data dari Instagram Insights @cindul47, 14 November – 13 Desember 2026.</p>
+</footer>
+
+<script>
+{
+const eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const covers=[
+ ['EVL RUN × VENTELA','RUN','DAY','hari ini...','1,8K'],
+ ['GRAVEL RIDE · PART 1','TEBING','125','tanjakannya gokil','1K'],
+ ['G-SHOCK · RUN TEST','LARI','3,81 KM','tanpa GPS di jam?!','979']
+];
+document.getElementById('covers').innerHTML=covers.map(c=>`<div class="cv"><div><small>${c[0]}</small><b>${c[1]}<i>${c[2]}</i></b><span class="tag">${c[3]}</span></div><span class="v">${eye}${c[4]}</span></div>`).join('');
+
+const stats=[
+ ['3,9K','followers',''],
+ ['26,5K','views per bulan','+61,7%'],
+ ['4,3K','akun dijangkau per bulan','+163,5%'],
+ ['16K','views Story per bulan','']
+];
+document.getElementById('stats').innerHTML=stats.map(s=>`<div class="st"><div class="num">${s[0]}</div><p>${s[1]}</p>${s[2]?`<span class="up">${s[2]} vs bulan lalu</span>`:''}</div>`).join('');
+
+const top=[
+ ['Run Day (EVL Run × Ventela)','Event + brand',1800,1],
+ ['Keseruan Ventela Running','Event + brand',1600,1],
+ ['Tebing 125, gravel ride','Gravel · Collab',1000,0],
+ ['Lari 3,81 KM tanpa GPS','Test gear G-Shock',979,0],
+ ['Workout 22 menit doang','Tips latihan',971,0],
+ ['Story Ventela × EVL Run','Story kolaborasi',894,1],
+ ['Latihan ditemani EvoStrips','Produk',857,1]
+];
+const fmt=n=>n>=1000?(n/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+'K':String(n);
+document.getElementById('top').innerHTML=top.map(t=>`<div class="row${t[3]?' hi':''}"><div><span>${t[0]} <span class="kind">· ${t[1]}</span></span><b>${fmt(t[2])}</b></div><div class="bar"><span style="width:${t[2]/1800*100}%"></span></div></div>`).join('');
+
+const bars=(id,rows,max)=>document.getElementById(id).innerHTML=rows.map((r,i)=>`<div class="row${i===0?' hi':''}"><div><span>${r[0]}</span><b>${r[1].toLocaleString('id-ID')}%</b></div><div class="bar"><span style="width:${r[1]/max*100}%"></span></div></div>`).join('');
+bars('age',[['25–34',69.7],['18–24',18.1],['35–44',7.8],['45+',4.2]],69.7);
+bars('city',[['Bandung',10],['Jakarta',9.6],['Cimahi',4],['Garunggang Satu',3.7]],10);
+
+const svc=[
+ ['Reels review & test gear','Jujur, ada data Strava, dibawakan santai seperti seri "Lari tanpa GPS".'],
+ ['Paket Story','3–5 frame dengan link. Story kolaborasi sebelumnya sekitar 900 views.'],
+ ['Liputan event lari','Pre-race, race day dan recap. Format yang paling banyak ditonton.'],
+ ['Collab dua akun','Konten tampil di @cindul47 dan @gravel_cindul sekaligus.']
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('cepindul@gmail.com');btn.textContent='Tersalin'}catch(e){btn.textContent='Salin manual ya'}setTimeout(()=>btn.textContent='Salin email',2000)});
+}
+</script>
+</body>
+</html>

@@ -124,7 +124,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
   <h2>Konten kolaborasi justru paling banyak ditonton</h2>
   <p class="sub">Konten teratas @cindul47 berdasarkan views, 30 hari terakhir.</p>
   <div class="top" id="top"></div>
-  <p class="note">Dua konten teratas adalah liputan event <mark>EVL Run × Ventela</mark>. Konten gravel tayang di dua akun sekaligus lewat Collab.</p>
+  <p class="note">Dua konten teratas adalah liputan event <mark>EVIL Run × Ventela</mark>. Konten gravel tayang di dua akun sekaligus lewat Collab.</p>
  </div>
 </section>
 
@@ -147,7 +147,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
  <div class="wrap">
   <h2>Pernah kolaborasi dengan</h2>
   <p class="sub">Liputan event, test gear dan konten produk.</p>
-  <div class="brands"><span>G-SHOCK</span><span>VENTELA</span><span>EVL RUN</span><span>EVOSTRIPS</span></div>
+  <div class="brands"><span>G-SHOCK</span><span>VENTELA</span><span>EVIL RUN</span><span>EVOSTRIPS</span></div>
  </div>
 </section>
 
@@ -178,7 +178,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset
 {
 const eye='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 const covers=[
- ['EVL RUN × VENTELA','RUN','DAY','hari ini...','1,8K'],
+ ['EVIL RUN × VENTELA','RUN','DAY','hari ini...','1,8K'],
  ['GRAVEL RIDE · PART 1','TEBING','125','tanjakannya gokil','1K'],
  ['G-SHOCK · RUN TEST','LARI','3,81 KM','tanpa GPS di jam?!','979']
 ];
@@ -193,12 +193,12 @@ const stats=[
 document.getElementById('stats').innerHTML=stats.map(s=>`<div class="st"><div class="num">${s[0]}</div><p>${s[1]}</p>${s[2]?`<span class="up">${s[2]} vs bulan lalu</span>`:''}</div>`).join('');
 
 const top=[
- ['Run Day (EVL Run × Ventela)','Event + brand',1800,1],
+ ['Run Day (EVIL Run × Ventela)','Event + brand',1800,1],
  ['Keseruan Ventela Running','Event + brand',1600,1],
  ['Tebing 125, gravel ride','Gravel · Collab',1000,0],
  ['Lari 3,81 KM tanpa GPS','Test gear G-Shock',979,0],
  ['Workout 22 menit doang','Tips latihan',971,0],
- ['Story Ventela × EVL Run','Story kolaborasi',894,1],
+ ['Story Ventela × EVIL Run','Story kolaborasi',894,1],
  ['Latihan ditemani EvoStrips','Produk',857,1]
 ];
 const fmt=n=>n>=1000?(n/1000).toLocaleString('id-ID',{maximumFractionDigits:1})+'K':String(n);
@@ -212,7 +212,7 @@ const svc=[
  ['Reels review & test gear','Jujur, ada data Strava, dibawakan santai seperti seri "Lari tanpa GPS".'],
  ['Paket Story','3–5 frame dengan link. Story kolaborasi sebelumnya sekitar 900 views.'],
  ['Liputan event lari','Pre-race, race day dan recap. Format yang paling banyak ditonton.'],
- ['Collab dua akun','Konten tampil di @cindul47 dan @gravel_cindul sekaligus.']
+ ['Collab dengan @gravel_cindul','Untuk produk sepeda dan gear gowes: konten tayang di @gravel_cindul dan @cindul47 sekaligus.']
 ];
 document.getElementById('svc').innerHTML=svc.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 

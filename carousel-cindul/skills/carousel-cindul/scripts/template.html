@@ -1,0 +1,50 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+/* ==== Carousel Cindul: komponen dasar. Copy file ini, lalu isi slide. ==== */
+@font-face{font-family:Anton;src:url(fonts/Anton-Regular.ttf)}
+@font-face{font-family:Pop;src:url(fonts/Poppins-Medium.ttf);font-weight:500}
+@font-face{font-family:Pop;src:url(fonts/Poppins-SemiBold.ttf);font-weight:600}
+@font-face{font-family:Pop;src:url(fonts/Poppins-Bold.ttf);font-weight:700}
+@font-face{font-family:Brush;src:url(fonts/CaveatBrush-Regular.ttf)}
+:root{--lime:#d4f23c;--ink:#111311;--char:#1a1c19;--wh:#f2f2ec}
+body{margin:0}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;font-family:Pop;color:var(--wh);background-size:cover;background-position:center}
+.slide.lime{background:var(--lime);color:var(--ink)}
+.abs{position:absolute}
+/* baris info atas: 2-3 kolom, kapital kecil */
+.meta{position:absolute;left:70px;right:70px;top:58px;display:flex;justify-content:space-between;font:500 19px/1.25 Pop;letter-spacing:1px;text-transform:uppercase;z-index:30}
+.meta b{font-weight:700}
+.foot{position:absolute;left:70px;right:70px;bottom:46px;display:flex;justify-content:space-between;font:500 20px Pop;letter-spacing:1px;z-index:30;text-shadow:0 0 8px rgba(0,0,0,.6)}
+.lime .foot{text-shadow:none}
+/* gradasi gelap atas-bawah di slide foto */
+.shade::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(17,19,17,.55),transparent 30%,transparent 62%,rgba(17,19,17,.75))}
+/* tipografi */
+.A{font-family:Anton;line-height:.92;position:absolute}            /* judul condensed */
+.brush{font-family:Brush;line-height:.95;position:absolute}        /* tulisan tangan */
+.clip{background-size:cover;-webkit-background-clip:text;background-clip:text;color:transparent} /* foto di dalam huruf */
+/* gambar */
+.cut{position:absolute;filter:drop-shadow(10px 18px 18px rgba(0,0,0,.5))} /* paper cut-out */
+.ph{position:absolute;filter:drop-shadow(8px 14px 14px rgba(0,0,0,.45))}  /* foto tempel */
+/* aksen */
+.pill{position:absolute;z-index:28;padding:11px 24px;border-radius:40px;border:2px solid rgba(255,255,255,.6);background:rgba(40,42,38,.5);backdrop-filter:blur(6px);font:500 24px Pop;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap}
+.pill i{color:var(--lime);font-style:normal;font-weight:700;margin-right:8px}
+.pill.dk{border-color:rgba(17,19,17,.55);background:rgba(255,255,255,.35);color:var(--ink)}.pill.dk i{color:var(--ink)}
+.lbl{position:absolute;z-index:29;background:var(--wh);color:var(--ink);font:600 28px Pop;padding:4px 16px;white-space:nowrap}
+.lbl.lime{background:var(--lime)}.lbl.blk{background:var(--ink);color:var(--lime)}
+.oval{position:absolute;left:50%;transform:translateX(-50%);z-index:28;border:2px solid var(--lime);border-radius:50%;padding:20px 60px;font:500 24px Pop;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;background:rgba(17,19,17,.6)}
+.info{position:absolute;z-index:26;font:500 22px/1.4 Pop;text-transform:uppercase;letter-spacing:1px}
+.info b{display:block;font:700 46px/1.05 Pop;margin-bottom:14px}.info b span{color:var(--lime)}
+.big-num{font-family:Anton;line-height:.85;position:absolute;color:var(--lime)} /* angka recap raksasa */
+svg.l{position:absolute;inset:0;width:1080px;height:1350px;pointer-events:none}
+</style></head><body>
+
+<!-- CONTOH SLIDE: masking teks di belakang orang -->
+<div class="slide shade" id="s1" style="background-image:url(b1.jpg)">
+ <div class="meta"><span>Kicker<br><b>baris 2</b></span><span style="text-align:right">Swipe<br><b>→</b></span></div>
+ <div class="A" style="left:62px;top:270px;font-size:282px;color:var(--lime);z-index:5">JUDUL</div>
+ <svg class="l" style="z-index:8" viewBox="0 0 1080 1350"><path d="ELEV_PATH" transform="translate(0,0)" fill="none" stroke="#d4f23c" stroke-width="5"/></svg>
+ <img class="cut" src="s1_cut.png" style="left:480px;top:350px;width:460px;z-index:10;transform:rotate(4deg)">
+ <div class="brush" style="left:60px;top:900px;font-size:100px;color:var(--lime);z-index:26;transform:rotate(-5deg)">tulisan brush</div>
+ <div class="pill" style="right:54px;top:1060px;transform:rotate(3deg)"><i>✳</i>pil</div>
+ <div class="foot"><span>@cindul47</span><span>1/6</span></div>
+</div>
+</body></html>

@@ -6,15 +6,8 @@
 
 **Tracker rute:** START (Padalarang) → GADOBANGKONG (km 7) → CIMAHI (km 9, neduh) → CIMINDI (banjir) → BANDUNG → FINISH (Padalarang)
 
-## Naskah VO (lu rekam, 1 file per baris)
-1. Rencananya simpel: Padalarang ke Bandung, balik lagi. Bareng TOTO.
-2. Baru tujuh kilo, hujan udah nungguin.
-3. Ya udah. Gas.
-4. Masuk Cimindi, jalanannya udah jadi sungai, dan anak-anaknya malah berenang.
-5. Bandung abis hujan. Adem.
-6. Bonusnya, sunset di jalan pulang ke Padalarang.
-
-Durasi VO di board masih perkiraan; potongan B-roll nanti diatur ngikut panjang rekaman lu.
+## VO
+VO dari Cindul sendiri (bukan naskah Claude). Nanti VO-nya ditranskrip, lalu potongan B-roll, subtitle, dan stiker diatur ngikut isi dan panjang VO. Slot 'VO 1–6' di tabel cuma penanda posisi bagian perjalanan.
 
 ## Potongan
 | # | Waktu | Klip (detik sumber) | Audio | Teks / overlay |

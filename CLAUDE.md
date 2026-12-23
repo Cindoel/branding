@@ -1,7 +1,7 @@
 # Catatan gaya konten Cindul
 
 ## Gaya carousel per akun (JANGAN ketuker)
-- **@gravel_cindul (gravel / sepeda)** → gaya carousel **KCIC** (`instagram/carousel-kcic/`, `instagram/carousel-habit-v3/`):
+- **@gravel_cindul (gravel / sepeda)** → skill **carousel-gravel** (`.claude/skills/carousel-gravel/`), gaya carousel **KCIC** (`instagram/carousel-kcic/`, `instagram/carousel-habit-v3/`):
   foto full-bleed + shade gelap + grain, judul **Luckiest Guy** lime `#C8F031` dengan outline hitam tebal + bayangan hitam offset,
   label kecil lime letter-spaced di atas judul, deskripsi putih Inter 800, garis doodle lime (outline hitam) yang nyambung
   di semua slide dekat bawah, ikon doodle (bintang, petir, matahari), `@gravel_cindul` kiri bawah + `n/N` kanan bawah.

@@ -1,3 +1,5 @@
+> **Gaya final: carousel-gravel (KCIC)**, bukan carousel-cindul. Tabel di bawah = isi konten yang disetujui.
+
 # Storyboard carousel — "50 KM BARENG TOTO" (@gravel_cindul)
 
 Gaya: skill carousel-cindul (Anton + Caveat Brush + Poppins, lime #d4f23c, charcoal, paper cut-out, masking, garis elevasi lime bersambung). 1080×1350, 7 slide.

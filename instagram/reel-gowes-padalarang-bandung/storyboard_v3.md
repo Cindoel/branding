@@ -4,7 +4,7 @@
 
 **Komponen (ngikut board lama):** cover meta + judul Anton · tracker RUTE HARI INI (titik nyala per lokasi) · subtitle kecil kotak gelap · stiker kata kunci miring (lime / putih / merah) · kata besar kinetik lime · kartu CEK KM putih (cuma angka km: 7,18 · 28,12 · 46) · kartu follow putih · end card gelap.
 
-**Tracker rute (perlu konfirmasi):** START (Padalarang) → GADOBANGKONG (km 7) → CIMAHI (km 9, neduh) → CIMINDI (banjir, perlu konfirmasi) → BANDUNG → FINISH (Padalarang)
+**Tracker rute:** START (Padalarang) → GADOBANGKONG (km 7) → CIMAHI (km 9, neduh) → CIMINDI (banjir) → BANDUNG → FINISH (Padalarang)
 
 ## Naskah VO (lu rekam, 1 file per baris)
 1. Rencananya simpel: Padalarang ke Bandung, balik lagi. Bareng TOTO.

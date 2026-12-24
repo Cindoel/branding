@@ -24,6 +24,8 @@ Field per slide (dict), semua opsional kecuali bg:
   photos      [dict(src, x, y, w, h, rot=0)]   foto tempel: frame putih + outline hitam
   cuts        [dict(src, x, y, w, rot=0)]      cut-out PNG transparan: outline putih+hitam
   swipe       True = tulisan "SWIPE ->" kanan bawah (cover)
+  route       dict(points=[[lat,lon],...], x, y, w, h, rot=0, sw=12)  rute GPX jadi doodle lime
+              (titik start putih, finish lime). points dari load_gpx().
   html        HTML bebas tambahan (koordinat relatif slide)
 """
 import math
@@ -88,6 +90,34 @@ def icon(kind, cx, cy, s=1.0):
     return f'<g transform="translate({cx},{cy}) scale({s})"><g transform="translate(6,6)">{shadow}</g>{body}</g>'
 
 
+def load_gpx(path, n=1500):
+    """Baca .gpx (urutan time/ele bebas) -> list [lat, lon] yang sudah dijarangkan."""
+    import re
+    t = open(path).read()
+    pts = [(float(a), float(b)) for a, b in re.findall(r'<trkpt lat="([-\d.]+)" lon="([-\d.]+)"', t)]
+    step = max(1, len(pts) // n)
+    return pts[::step] + [pts[-1]]
+
+
+def route_svg(r, ox=0):
+    """Rute GPX dipas ke kotak (x,y,w,h) slide, proporsi dijaga, bisa diputar."""
+    pts = r['points']
+    lat0 = math.radians(sum(p[0] for p in pts) / len(pts))
+    xy = [(p[1] * math.cos(lat0), -p[0]) for p in pts]
+    a = math.radians(r.get('rot', 0))
+    xy = [(x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)) for x, y in xy]
+    xs, ys = [p[0] for p in xy], [p[1] for p in xy]
+    sc = min(r['w'] / (max(xs) - min(xs)), r['h'] / (max(ys) - min(ys)))
+    cx = r['x'] + (r['w'] - (max(xs) - min(xs)) * sc) / 2
+    cy = r['y'] + (r['h'] - (max(ys) - min(ys)) * sc) / 2
+    q = [(ox + cx + (x - min(xs)) * sc, cy + (y - min(ys)) * sc) for x, y in xy]
+    d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in q)
+    (sx, sy), (ex, ey) = q[0], q[-1]
+    dot = lambda x, y, c: (f'<circle cx="{x + 6:.0f}" cy="{y + 6:.0f}" r="22" fill="#000"/>'
+                           f'<circle cx="{x:.0f}" cy="{y:.0f}" r="22" fill="{c}" stroke="#000" stroke-width="8"/>')
+    return doodle(d, r.get('sw', 12)) + dot(ex, ey, LIME) + dot(sx, sy, '#fff')
+
+
 def css(fonts_dir):
     return f"""
 @font-face{{font-family:Lucky;src:url({fonts_dir}/LuckiestGuy.ttf)}}
@@ -127,6 +157,9 @@ def build(slides, out_html, fonts_dir='fonts', handle='@gravel_cindul', seed=7, 
     svg = [f'<svg class="abs" style="left:0;top:0" width="{W * n}" height="{H}">']
     if line:
         svg.append(doodle(route_path(n, seed=seed)))
+    for i, s in enumerate(slides):
+        if s.get('route'):
+            svg.append(route_svg(s['route'], i * W))
     for i, s in enumerate(slides):
         for kind, x, y, sc in s.get('icons', []):
             svg.append(icon(kind, i * W + x, y, sc))

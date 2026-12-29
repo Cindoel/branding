@@ -31,3 +31,9 @@ Ends on a cliffhanger. "Old" = existing footage and voice reused. "New" = to bui
 ## Part 2 has to answer
 - Which talent did he buy, and why was it worth forgetting his daughter?
 - Can Runa free either memory, or only one: her mother or her father?
+
+## Upload text (draft, owner to confirm)
+**Title:** She Sold One Memory for a Beautiful Voice | The Talent Shop, Part 1
+**Description:** You can buy any talent. The price is one memory. Runa paid with the one she treasured most. Follow for Part 2.
+**Tags:** #darkfantasy #folklore #animation #storytime #shorts
+**Pinned comment:** Which memory would you never sell?

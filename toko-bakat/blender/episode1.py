@@ -78,7 +78,7 @@ def s8():
     light('AREA', (-1.6, -2.8, 2.3), 60, (1, .68, .42), 1.4, (0, -.3, 1.1)); C.data.lens = 48; j['mulut'].scale = (1, 1, .22)
     def u(t):
         napas(I, t, 7, .015); napas(A, t); g = ease((t-.2)/.9); k['h'].rotation_euler = (.16+.03*sn(t*7), .2*g, -.05); I.location.x = .5-.09*g; k['l'].rotation_euler = (-1.0, .75*g, 0); kedip(I, t, (.6, .7, 1.9, 2.0, 3.8))
-        q = ease((t-2.2)/.8); j['h'].rotation_euler = (-.1*q, -.05-.2*q, .3*q); kedip(A, t, (1.5, 2.4, 4.1)); j['mulut'].scale = (1, 1, .22+(.45*abs(sn(t*8)) if 3 < t < 4.6 else 0)); arah(C, (-.12, -4.1+.16*t, 1.35), (.02, -.2, 1.13)); C.data.dof.focus_distance = 3.6-.16*t
+        q = ease((t-2.2)/.8); j['h'].rotation_euler = (-.1*q, -.05-.2*q, .3*q); kedip(A, t, (1.5, 2.4, 4.1)); j['mulut'].scale = (1, 1, .22+(.45*abs(sn(t*8)) if 3.2 < t < 4.0 or 4.4 < t < 5.0 else 0)); arah(C, (-.12, -4.1+.16*t, 1.35), (.02, -.2, 1.13)); C.data.dof.focus_distance = 3.6-.16*t
     return u
 def s9():
     reset({'col': (.012, .02, .02), 'start': 3, 'end': 9, 'max': .7}); dunia_langit((.01, .014, .016)); box('batu', (8, .1, 6), (0, .7, 0)); box('kayu_m', (8, 1, .08), (0, .2, -.04)); box('kayu_m', (8, 1, .08), (0, .2, .92))
@@ -87,14 +87,14 @@ def s9():
     inti = [o for o in bpy.data.objects if o.type == 'LIGHT'][0]
     for i in range(9): toples((-2+.5*i, .3, .96), s=1.4, nyala=i % 3 > 0)
     def label(x, isi, uk, m): box('linen' if m else 'tulang', (.3, .012, .15), (x, -.135, .17), (0, .05 if m else -.09, 0), bevel=.004); tulis('kayu', isi, uk, (x, -.146, .17))
-    label(-.42, 'IBU', .13, 1); label(.42, 'Sang\nPenukar', .068, 0); lilin((.05, -.02, 0), h=.16, r=.045, cahaya=4)
+    label(-.42, 'MOTHER', .068, 1); label(.42, 'The\nKeeper', .068, 0); lilin((.05, -.02, 0), h=.16, r=.045, cahaya=4)
     for i in range(6): tube('linen', [(.42-.22, -.1, .5-.02*i), (.42+.02*i, -.2, .42), (.42+.22, -.1, .5-.03*i)], .0015)
     light('AREA', (-.7, -2, 1.3), 13, (1, .7, .45), .8, (.1, 0, .2)); C = cam((-.42, -1.6, .35), (-.42, 0, .22), 50, 1.55, 3)
     def u(t):
-        g = ease((t-2.2)/1.5); x = -.42+.84*g; arah(C, (x*.95, -1.75+.05*t, .36), (x, 0, .23)); inti.data.energy = 5+1.6*sn(t*3)
+        g = ease((t-3.0)/1.4); x = -.42+.84*g; arah(C, (x*.95, -1.75+.05*t, .36), (x, 0, .23)); inti.data.energy = 5+1.6*sn(t*3)
         for i, e in enumerate(ts): e.rotation_euler.z = t*.35+i
     return u
-DUR = dict(s1=5.8, s2=5.8, s3=5, s4=4.5, s5=2.8, s6=3.3, s7=5, s8=6.5, s9=9)
+DUR = dict(s1=5.8, s2=5.8, s3=5.8, s4=4.1, s5=2.8, s6=3.3, s7=4.8, s8=5.9, s9=8.5)
 if __name__ == '__main__':
     n, out = sys.argv[1:3]; pct, smp, mul, lang = [int(x) for x in (sys.argv[3:7]+['50', '14', '0', '1'][len(sys.argv)-3:])]
     os.makedirs(out, exist_ok=True); u = globals()[n](); atur_render(smp, pct); s = bpy.context.scene; s.render.use_persistent_data = True; s.cycles.use_animated_seed = False

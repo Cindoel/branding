@@ -94,7 +94,7 @@ def s9():
         g = ease((t-2.2)/1.5); x = -.42+.84*g; arah(C, (x*.95, -1.75+.05*t, .36), (x, 0, .23)); inti.data.energy = 5+1.6*sn(t*3)
         for i, e in enumerate(ts): e.rotation_euler.z = t*.35+i
     return u
-DUR = dict(s1=5.5, s2=6.5, s3=6, s4=3.6, s5=4.2, s6=3.3, s7=5, s8=6.5, s9=8)
+DUR = dict(s1=5.8, s2=5.8, s3=5, s4=4.5, s5=2.8, s6=3.3, s7=5, s8=6.5, s9=9)
 if __name__ == '__main__':
     n, out = sys.argv[1:3]; pct, smp, mul, lang = [int(x) for x in (sys.argv[3:7]+['50', '14', '0', '1'][len(sys.argv)-3:])]
     os.makedirs(out, exist_ok=True); u = globals()[n](); atur_render(smp, pct); s = bpy.context.scene; s.render.use_persistent_data = True; s.cycles.use_animated_seed = False

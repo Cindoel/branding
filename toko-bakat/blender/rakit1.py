@@ -34,7 +34,7 @@ def frame(a):
     c = T['s9'][1]-2.0
     if t > c: judul(d, ['What talent', 'would you buy?'], int(255*min(1, (t-c)/.3)))
     for j, g in enumerate(grup):
-        ak = min(g[-1][1]+.35, grup[j+1][0][0] if j+1 < len(grup) else 1e9)
+        ak = min(g[-1][1]+.35, grup[j+1][0][0]-.04 if j+1 < len(grup) else 1e9)
         if g[0][0]-.04 <= t < ak:
             f = fnt('Alegreya.ttf', 78, 800); ws = [w.lstrip('*') for *_, w in g]; sp = d.textlength(' ', font=f); X = (W-sum(d.textlength(w, font=f) for w in ws)-sp*(len(ws)-1))/2
             for (s, e, w), z in zip(g, ws): d.text((X, 1420), z, font=f, fill=EM if s-.04 <= t else KR, anchor='lm', stroke_width=8, stroke_fill=TI); X += d.textlength(z, font=f)+sp
@@ -56,4 +56,4 @@ if __name__ == '__main__':
     print('durasi', round(TOT, 2), 'frame', i, 'frame kurang', kurang)
     with ProcessPoolExecutor(4) as ex: list(ex.map(frame, job, chunksize=8))
     suara(tmp+'/a.wav')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp+'/%05d.jpg', '-i', tmp+'/a.wav', '-vf', 'fps=24', '-c:v', 'libx264', '-crf', '19', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', out], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', tmp+'/%05d.jpg', '-i', tmp+'/a.wav', '-vf', 'fps=24', '-c:v', 'libx264', '-crf', '24', '-pix_fmt', 'yuv420p', '-af', 'loudnorm=I=-14:TP=-1.5', '-ar', '44100', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', out], check=True)

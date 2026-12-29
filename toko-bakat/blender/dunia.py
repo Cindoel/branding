@@ -4,9 +4,11 @@ from mathutils import Vector, Matrix
 R = random.Random(7)
 FOG = {'col': (0.018, 0.035, 0.05), 'start': 8, 'end': 60, 'max': .9}
 _m = {}
+SENDI = {}  # nama karakter -> kepala, lengan, mata, mulut (untuk animasi)
+_muka = {}
 
 def reset(fog=None):
-    bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear(); R.seed(7)
+    bpy.ops.wm.read_factory_settings(use_empty=True); _m.clear(); SENDI.clear(); _muka.clear(); R.seed(7)
     if fog: FOG.update(fog)
 
 def mat(name, col, rough=.75, emit=0, var=.35, scale=6, stretch=(1, 1, 1), bump=.25, kind='noise', metal=0, fog=True):
@@ -134,17 +136,19 @@ def lengan(par, side, m, z, pose=(0, 0), L=.34, kulit='kulit'):
     cone(m, .085, .06, L, (0, 0, 0), (math.pi, 0, 0), e, bevel=.015); cone('linen', .09, .085, .04, (0, 0, -L+.01), (math.pi, 0, 0), e)
     ball(kulit, .062, (0, 0, -L-.07), par=e); return e
 def wajah(h, mood='polos', kulit='kulit'):
+    mata = []; mulut = None
     for s in (-1, 1):
-        ball('hitam', .062, (s*.135, -.285, .0), (1, .45, 1.25), par=h); ball('putih', .016, (s*.135-.02, -.316, .032), par=h, seg=12)
+        mata += [ball('hitam', .062, (s*.135, -.285, .0), (1, .45, 1.25), par=h), ball('putih', .016, (s*.135-.02, -.316, .032), par=h, seg=12)]
         ball('pipi', .05, (s*.2, -.262, -.105), (1, .25, .7), (0, 0, s*.35), h)
         up = {'polos': 0, 'takut': .035, 'sedih': .045, 'nyanyi': .02}[mood]
         tube('kayu', [(s*.075, -.31, .115+up), (s*.13, -.312, .125+up*.3), (s*.195, -.285, .11-up*.4)], .011, h)
     ball(kulit, .035, (0, -.322, -.05), par=h)
-    if mood == 'nyanyi': ball('hitam', .045, (0, -.29, -.155), (.8, .4, 1.1), par=h)
+    if mood == 'nyanyi': mulut = ball('hitam', .045, (0, -.29, -.155), (.8, .4, 1.1), par=h)
     else:
         k = {'polos': .008, 'takut': -.012, 'sedih': -.02}[mood]; tube('merah', [(-.05, -.302, -.155+k), (0, -.31, -.16-k), (.05, -.302, -.155+k)], .009, h)
     if mood == 'sedih':
         for s in (-1, 1): ball(mat('air', (.35, .65, .8), .05, var=0, bump=0), .02, (s*.15, -.3, -.12), (1, .6, 1.7), par=h)
+    _muka[h.name] = (mata, mulut)
 def anak(loc, rz=0, mood='polos', pose=((.2, .25), (.2, .25)), tunduk=0, toleh=0, s=1):
     """Runa"""
     b = empty(loc, rz, s=s)
@@ -155,7 +159,7 @@ def anak(loc, rz=0, mood='polos', pose=((.2, .25), (.2, .25)), tunduk=0, toleh=0
     for i in range(5):
         z = .2+i*.085; y = -(.362-(z-.1)*.27); box('linen', (.23-.012*i, .02, .1), (0, y, z), (-.23, 0, 0), b, .005)
     for i in range(-2, 3): box('merah', (.03, .012, .03), (i*.045, -.35, .2), (0, math.pi/4, 0), b, 0)
-    lengan(b, -1, 'gaun', .74, pose[0]); lengan(b, 1, 'gaun', .74, pose[1])
+    ll = lengan(b, -1, 'gaun', .74, pose[0]); lr = lengan(b, 1, 'gaun', .74, pose[1])
     lathe('merah', [(.27, .69), (.24, .78), (.14, .86), (.1, .88)], par=b, fold=.05); ball('emas', .035, (0, -.235, .775), (1, .5, 1), par=b)
     h = empty((0, 0, 1.13), par=b, rot=(tunduk, 0, toleh)); box('kulit', (.6, .56, .56), par=h, bevel=.17)
     # rambut: tempurung + poni + kepang
@@ -167,17 +171,17 @@ def anak(loc, rz=0, mood='polos', pose=((.2, .25), (.2, .25)), tunduk=0, toleh=0
     # mahkota rowan
     for i in range(16):
         a = i/16*2*math.pi; ball('merah' if i % 2 else 'cemara', .034, (.325*math.cos(a), .03+.325*math.sin(a), .235), (1, 1, 1 if i % 2 else .6), par=h, seg=12)
-    wajah(h, mood); return b
+    wajah(h, mood); SENDI[b.name] = dict(h=h, l=ll, r=lr, mata=_muka[h.name][0], mulut=_muka[h.name][1]); return b
 def warga(loc, rz=0, warna='merah', kepala='tudung', mood='polos', s=1.25, pose=((.1, .2), (.1, .2)), tunduk=0):
     b = empty(loc, rz, s=s); lathe(warna, [(.33, 0), (.3, .25), (.24, .55), (.2, .78), (.1, .84)], par=b, fold=.08)
-    lathe('kayu', [(.232, .52), (.225, .57)], par=b); lengan(b, -1, warna, .74, pose[0], kulit='kulit2'); lengan(b, 1, warna, .74, pose[1], kulit='kulit2')
+    lathe('kayu', [(.232, .52), (.225, .57)], par=b); ll = lengan(b, -1, warna, .74, pose[0], kulit='kulit2'); lr = lengan(b, 1, warna, .74, pose[1], kulit='kulit2')
     h = empty((0, 0, 1.12), par=b, rot=(tunduk, 0, 0)); box('kulit2', (.56, .53, .55), par=h, bevel=.16)
     if kepala == 'tudung':
         ball('linen', .36, (0, .07, .05), (1, .92, 1.02), par=h); lathe('linen', [(.3, -.42), (.27, -.3), (.24, -.2)], par=h, fold=.05)
     elif kepala == 'topi':
-        ball('kayu', .32, (0, .05, .04), (1, 1, .95), par=h); cone('kayu', .46, .44, .035, (0, 0, .2), par=h); cone('kayu', .29, .2, .26, (0, 0, .22), par=h, bevel=.03); lathe('merah', [(.295, .235), (.285, .285)], par=h)
+        ball('kayu', .32, (0, .1, .04), (1, .95, .95), par=h); cone('kayu', .46, .44, .035, (0, 0, .2), par=h); cone('kayu', .29, .2, .26, (0, 0, .22), par=h, bevel=.03); lathe('merah', [(.295, .235), (.285, .285)], par=h)
     else: cone('merah', .33, .02, .62, (0, .06, .1), (-.35, 0, 0), h); ball('kayu', .31, (0, .06, .02), par=h)
-    wajah(h, mood, 'kulit2'); return b
+    wajah(h, mood, 'kulit2'); SENDI[b.name] = dict(h=h, l=ll, r=lr, mata=_muka[h.name][0], mulut=_muka[h.name][1]); return b
 def lilin(loc, par=None, h=.14, r=.03, cahaya=0):
     cone('lilin', r, r*.9, h, loc, par=par, seg=12); ball('api', r*.62, (loc[0], loc[1], loc[2]+h+r*1.2), (1, 1, 2), par=par, seg=12)
     if cahaya: light('POINT', (loc[0], loc[1], loc[2]+h+.12), cahaya, (1, .52, .2), .05, par=par)
@@ -201,7 +205,7 @@ def penukar(loc, rz=0, s=1, condong=.12, toples_tangan=True):
         x = -.24+.12*i
         if i % 2: ball('arwah', .038, (x, -.55, 1.56), par=b); lathe('emas', [(.045, 1.6), (.03, 1.64)], (x, -.55, 0), par=b, seg=12)
         else: tube('emas', [(x, -.55, 1.7), (x, -.56, 1.5)], .011, b); box('emas', (.05, .012, .035), (x+.02, -.56, 1.5), par=b, bevel=.004)
-    h = empty((0, -.1, 2.5), par=b, rot=(condong, 0, 0)); ball('jubah', .36, (0, .13, .1), (1, 1, 1.15), par=h)
+    h = empty((0, -.1, 2.5), par=b, rot=(condong, 0, 0)); SENDI[b.name] = dict(h=h); ball('jubah', .36, (0, .13, .1), (1, 1, 1.15), par=h)
     bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=32, v_segments=20, radius=1)
     for v in bm.verts:
         t = v.co.z; k = 1 if t > 0 else 1+.55*t; v.co = Vector((v.co.x*.27*k, v.co.y*.2-.17-(.05*max(0, -t)), t*.43))
@@ -277,7 +281,9 @@ def dunia_langit(col=(.012, .028, .042), kuat=1):
     w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True
     b = next(n for n in w.node_tree.nodes if n.type == 'BACKGROUND') if any(n.type == 'BACKGROUND' for n in w.node_tree.nodes) else None
     b.inputs[0].default_value = (*col, 1); b.inputs[1].default_value = kuat
-def render(path, samples=40, pct=100):
+def atur_render(samples=40, pct=100):
     s = bpy.context.scene; s.render.engine = 'CYCLES'; c = s.cycles; c.samples = samples; c.use_denoising = True; c.max_bounces = 4; c.diffuse_bounces = 2; c.glossy_bounces = 2; c.transparent_max_bounces = 8
     c.sample_clamp_indirect = 3; c.use_adaptive_sampling = True; c.adaptive_threshold = .04; s.render.resolution_x = 1080; s.render.resolution_y = 1920; s.render.resolution_percentage = pct
-    s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .5; s.render.filepath = path; bpy.ops.render.render(write_still=True)
+    s.view_settings.view_transform = 'AgX'; s.view_settings.look = 'AgX - Medium High Contrast'; s.view_settings.exposure = .5
+def render(path, samples=40, pct=100):
+    atur_render(samples, pct); bpy.context.scene.render.filepath = path; bpy.ops.render.render(write_still=True)

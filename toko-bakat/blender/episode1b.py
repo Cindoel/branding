@@ -2,7 +2,7 @@
 import sys, os, time, math; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from episode1 import *
 from episode1 import _toko
-DUR = dict(b04=9.0, b10=9.5, b11=2.8, b11b=4.6, b12=6.2, b13=7.2, b14=5.6, b15=3.2, b16=7.5, b17=6.0)
+DUR = dict(b04=8.5, b10=10.0, b11=2.6, b11b=3.25, b12=6.5, b13=6.5, b14=5.0, b15=3.0, b16=7.75, b17=6.0)
 def bicara(b, t, *rentang, diam=.2):
     m = diam+(.6*abs(sn(t*9)) if any(a < t < z for a, z in rentang) else 0); SENDI[b.name]['mulut'].scale = (1, 1, m)
 def kursi(x, y, rz):
@@ -41,7 +41,7 @@ def b10():
     light('AREA', (-1.6, -2.8, 2.3), 62, (1, .68, .42), 1.4, (0, -.3, 1.1)); C.data.lens = 50
     j['l'].rotation_euler = (-.3, .1, 0); j['r'].rotation_euler = (-.3, -.1, 0); k['l'].rotation_euler = (-1.1, .45, 0); k['r'].rotation_euler = (-1.1, -.45, 0)
     def u(t):
-        g = ease((t-D*.50)/1.3); napas(I, t, 1.8, .012); napas(A, t, 3); I.rotation_euler.y = .055*sn(t*1.9); k['h'].rotation_euler = (.12, .1*sn(t*1.9), .1); kedip(I, t, (.8, 2.1, 2.2, 2.3, 2.4, 4.4))
+        g = ease((t-D*.54)/1.1); napas(I, t, 1.8, .012); napas(A, t, 3); I.rotation_euler.y = .055*sn(t*1.9); k['h'].rotation_euler = (.12, .1*sn(t*1.9), .1); kedip(I, t, (.8, 2.1, 2.2, 2.3, 2.4, 4.4))
         j['h'].rotation_euler = (.02, .06*sn(t*1.9)*ease((D*.82-t)/.5)-.2*ease((t-D*.82)/.6), .15); kedip(A, t, (3, D*.62, D*.78, D*.79)); x = .62-1.5*g
         arah(C, (x*.62, -3.35-.1*sn(g*3.1), 1.35), (x, -.2, 1.2)); C.data.dof.focus_distance = 3.2
     return u
@@ -64,7 +64,7 @@ def b11b():
     L = _toko2(); A, N, C = L['A'], L['N'], L['C']; N.location = (.62, 1.5, 0); A.location = (-.2, -.9, 0); A.rotation_euler.z = math.pi-.1; C.data.lens = 40; j = SENDI[A.name]
     light('AREA', (.9, .9, 2.0), 85, (1, .68, .44), 1, (-.2, -.9, 1)); light('AREA', (0, -4.2, 2.6), 30, (.15, 1, .6), 3, (0, 0, 1)); N.rotation_euler.z = 0
     def u(t):
-        napas(A, t, 6, .02); napas(N, t, 1.1, .008); g = ease((t-1.7)/.6); j['h'].rotation_euler = (-.2-.05*g, .04*sn(t*4), .05*sn(t*2)); bicara(A, t, (.35, 1.4), (1.9, 4.0)); kedip(A, t, (.2, 1.6, 3.1)); j['l'].rotation_euler = (-.4-.8*g, .15, 0); j['r'].rotation_euler = (-.4-.8*g, -.15, 0)
+        napas(A, t, 6, .02); napas(N, t, 1.1, .008); g = ease((t-1.0)/.5); j['h'].rotation_euler = (-.2-.05*g, .04*sn(t*4), .05*sn(t*2)); bicara(A, t, (.15, .95), (1.1, 2.5)); kedip(A, t, (.2, 1.6, 3.1)); j['l'].rotation_euler = (-.4-.8*g, .15, 0); j['r'].rotation_euler = (-.4-.8*g, -.15, 0)
         arah(C, (-.75+.05*t, 1.95-.1*t, 1.75), (-.17, -.9, 1.08)); C.data.dof.focus_distance = 2.85-.1*t
     return u
 def b12():
@@ -95,7 +95,7 @@ def b14():
     light('AREA', (-1.8, -3.4, 2.2), 40, (1, .64, .38), 1.2, (0, -.4, 1.4))
     def u(t):
         napas(A, t); napas(N, t, 1.1, .008); j['h'].rotation_euler = (-.24, 0, .1+.04*sn(t)); bicara(A, t, (.2, 1.4)); kedip(A, t, (1.7, 4.2)); g = ease((t-D*.36)/1.2); h.rotation_euler = (.12+.2*g, .12*sn(t*1.2)*g+.16*g, -.2+.35*g); N.rotation_euler.x = .03+.03*g
-        arah(C, (-.2+.03*t, -5.0+.12*t, 1.6), (.02, -.1, 1.66)); C.data.dof.focus_distance = 4.6-.12*t; C.data.dof.aperture_fstop = 5
+        arah(C, (-.2+.03*t, -5.0+.12*t, 1.6), (.1, -.1, 1.66)); C.data.dof.focus_distance = 4.6-.12*t; C.data.dof.aperture_fstop = 5
     return u
 def b15():
     L = _toko2('nyanyi', ((-.95, .02), (-.95, .02)), False); A, N, C = L['A'], L['N'], L['C']; N.location.y = 60; D = DUR['b15']; A.location = (0, -.5, 0); j = SENDI[A.name]; T = toples((0, -1.0, .36), s=1.6, cahaya=6); T.rotation_euler.z = 0; e = _label(0, -1.215, 'The\nKeeper', 0, s=.95); e.location.z = .5
@@ -124,7 +124,7 @@ def b16():
         g = ease((t-D*.5)/2)
         for i, e in enumerate(mt): e.scale = (1, 1, .12+.88*ease((t-D*.62)/.5))
         for i, o in enumerate(B): o.location = pp[i]+Vector((.1*sn(t*.6+i), 0, .06*t+.05*sn(t+i)))
-        arah(C, (-.05+.12*g, -4.0+.55*g+.03*t, 1.55+.1*g), (.16+.1*g, .3, 1.08-.03*g)); C.data.dof.focus_distance = 4.2-.7*g; s.view_settings.exposure = .9+4*(1-ease(t/.5))
+        arah(C, (-.05+.12*g, -4.0+.55*g+.03*t, 1.55+.1*g), (.16, .3, 1.08-.03*g)); C.data.dof.focus_distance = 4.2-.7*g; s.view_settings.exposure = .9+4*(1-ease(t/.5))
     return u
 def _muka_(h): import dunia; return dunia._muka[h.name]
 def b17():

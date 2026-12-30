@@ -29,3 +29,9 @@ Story from the owner: the father bought time travel to stop his childhood love f
 
 ## Open
 - Who sold him the talent, if he was the first customer? Kept for Part 3.
+
+## Upload text (draft, owner to confirm)
+**Title:** Her Father Changed the Past. Now She's Disappearing | The Talent Shop, Part 2
+**Description:** He bought the one talent no one should own: walking through time. He saved the girl he loved. Tonight, his daughter pays for it. Follow for Part 3.
+**Tags:** #darkfantasy #folklore #animation #storytime #shorts
+**Pinned comment:** Which one should he choose?

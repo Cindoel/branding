@@ -1,4 +1,4 @@
-# The Talent Shop, Part 2 (DRAFT, waiting for owner's approval)
+# The Talent Shop, Part 2 (approved by owner)
 
 Story from the owner: the father bought time travel to stop his childhood love from marrying another man. He never truly loved Runa's mother. He meets his younger self. He succeeds, and Runa starts to fade. Continues in Part 3.
 
@@ -23,7 +23,7 @@ Story from the owner: the father bought time travel to stop his childhood love f
 | 17 | Runa, almost gone | "Father... which one of us will you choose?" |
 | 18 | Black. Title: PART 3 | (lullaby, cut) |
 
-## Filled in by Claude, owner to confirm
+## Filled in by Claude, approved with the script
 - Shot 9: he became the Keeper because he forgot he had a home.
 - Shot 14: the changed past needs years to reach the present, which is why Runa only fades now.
 

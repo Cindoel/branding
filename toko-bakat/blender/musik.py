@@ -63,6 +63,9 @@ def buat(D, ad):
             u2 = np.arange(int(1.8*SR))/SR; t(derau(1.8, 900, 6000, 8)*(u2/1.8)**2, q, .16)
         elif jenis == 'dum': t(dum, q, .7)
         elif jenis == 'nada': t(kotak(nf(81), 2.4), q, .22)
+        elif jenis == 'detik': t(kotak(1900, .12)+derau(.12, 1500, 7000, 4)*np.exp(-np.arange(int(.12*SR))/SR*70), q, .13, .2)
+        elif jenis == 'kilau':
+            for i, m in enumerate((93, 89, 86, 81, 77)): t(kotak(nf(m), 1.8), q+.13*i, .05, -.3)
     ir = derau(2.2, 300, 4000, 9)*np.exp(-np.arange(int(2.2*SR))/SR*2.6); n2 = N+len(ir); F = np.fft.rfft(ir, n2)
     w = np.stack([np.fft.irfft(np.fft.rfft(M[:, j], n2)*F, n2)[:N] for j in (0, 1)], 1); M += .5*w/np.abs(w).max()*np.abs(M).max()
     M *= np.minimum(1, (D-a)/1.2)[:, None]; return M/np.abs(M).max()*.8

@@ -27,3 +27,9 @@ Owner's choices: the father chooses the girl he loves, without regret. Runa beco
 - Shot 7: her mother still hums the lullaby without knowing why.
 - Shots 8-9: Runa survives because the shop keeps what the world forgets; she puts on her father's mask.
 - Shots 13-17: the father goes back when old, on purpose, so that his happy life still happens.
+
+## Upload text (draft, owner to confirm)
+**Title:** He Chose Her Over His Own Daughter | The Talent Shop, Part 3 (Finale)
+**Description:** He had one choice: the girl he loved, or the daughter who was fading away. He didn't even hesitate. The end of Runa's story. But the shop is still open.
+**Tags:** #darkfantasy #folklore #animation #storytime #shorts
+**Pinned comment:** One memory for any talent. What would you buy?

@@ -30,6 +30,6 @@ Owner's choices: the father chooses the girl he loves, without regret. Runa beco
 
 ## Upload text (draft, owner to confirm)
 **Title:** He Chose Her Over His Own Daughter | The Talent Shop, Part 3 (Finale)
-**Description:** He had one choice: the girl he loved, or the daughter who was fading away. He didn't even hesitate. The end of Runa's story. But the shop is still open.
+**Description:** He had one choice: the girl he loved, or the daughter who was fading away. He said he was sorry. He wasn't. The end of Runa's story. But the shop is still open.
 **Tags:** #darkfantasy #folklore #animation #storytime #shorts
 **Pinned comment:** One memory for any talent. What would you buy?

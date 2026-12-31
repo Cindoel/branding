@@ -95,7 +95,7 @@ def d03():
     h, C, b, B = _buka(); j = SENDI[B.name]; D = DUR['d03']; b['hood'].scale = (1.06,)*3
     def u(t):
         g = ease((t-.55)/1.5); on = t < .6; mata_runa(b, on); b['kul'].data.materials[0] = P('kulit2' if on else 'hitam'); napas(B, t, 1.3, .006); a = ease(t/.5)*(1-ease((t-2.0)/.6)); j['l'].rotation_euler = (-2.65*a+.1*(1-a), -.75*a, 0); j['r'].rotation_euler = (-2.65*a+.1*(1-a), .75*a, 0)
-        j['h'].scale = (.78+.22*ease((t-.8)/.5),)*3; j['h'].rotation_euler = (.12-.1*g+.14*ease((t-2.6)/.6)-.16*ease((t-D+.9)/.5), 0, .1*sn(t*1.2)*g); kedip(B, t, (1.9, 2.0, 3.4)); h.location = (0, .12-.3*g, 1.5+2.4*g); h.rotation_euler = (.1-.25*g, 0, .03*sn(t*3)*g)
+        j['h'].scale = (.78+.22*ease((t-.8)/.5),)*3; j['h'].rotation_euler = (.12-.1*g-.12*ease((t-2.4)/.6), 0, .1*sn(t*1.2)*g); kedip(B, t, (1.9, 2.0, 3.4)); h.location = (0, .12-.3*g, 1.5+2.4*g); h.rotation_euler = (.1-.25*g, 0, .03*sn(t*3)*g)
         arah(C, (.12, -4.05+.2*t, 1.68), (0, .2, 1.74)); C.data.dof.focus_distance = 3.95-.2*t
     return u
 def d04():

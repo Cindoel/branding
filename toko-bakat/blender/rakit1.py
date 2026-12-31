@@ -24,6 +24,7 @@ yy, xx = np.mgrid[-1:1:H*1j, -1:1:W*1j]; VIG = (1-.42*np.clip((xx*xx*.6+yy*yy*.8
 def judul(d, bar, al):
     for i, t in enumerate(bar):
         f = fnt('GrenzeGotisch.ttf', 142 if i == 0 else 100, 800); d.text((W/2, 270+i*120), t, font=f, fill=(*(EM if i == 0 else KR), al), anchor='mm', stroke_width=9, stroke_fill=(*TI, al))
+Y = lambda t: 1420
 def frame(a):
     i, src, out = a; t = i/FPS; im = Image.open(src).convert('RGB'); x = np.asarray(im.resize((W, H), Image.LANCZOS), 'f4')/255
     sm = np.asarray(im, 'f4')/255; hi = Image.fromarray((np.clip((sm-.55)/.45, 0, 1)*sm*255).astype('u1'))
@@ -37,7 +38,7 @@ def frame(a):
         ak = min(g[-1][1]+.35, grup[j+1][0][0]-.04 if j+1 < len(grup) else 1e9)
         if g[0][0]-.04 <= t < ak:
             f = fnt('Alegreya.ttf', 78, 800); ws = [w.lstrip('*') for *_, w in g]; sp = d.textlength(' ', font=f); X = (W-sum(d.textlength(w, font=f) for w in ws)-sp*(len(ws)-1))/2
-            for (s, e, w), z in zip(g, ws): d.text((X, 1420), z, font=f, fill=EM if s-.04 <= t else KR, anchor='lm', stroke_width=8, stroke_fill=TI); X += d.textlength(z, font=f)+sp
+            for (s, e, w), z in zip(g, ws): d.text((X, Y(t)), z, font=f, fill=EM if s-.04 <= t else KR, anchor='lm', stroke_width=8, stroke_fill=TI); X += d.textlength(z, font=f)+sp
     im.paste(L, (0, 0), L); im.save(out, quality=94)
 def suara(path):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(D0, '..', 'suara', 'ep1-silas-en.mp3'), '-ar', str(SR), '-ac', '1', '-f', 'f32le', '-'], capture_output=True).stdout; v = np.frombuffer(raw, 'f4'); N = int(TOT*SR); V = np.zeros(N)

@@ -19,6 +19,7 @@ for n, d, vo in AD:
             if len(g) == 3 or k[2][-1] in '.,?"' or i == len(ks)-1: grup.append(g); g = []
     q += d
 TOT = q; r.TOT = TOT+9; r.T = {'s1': (0, 3.6), 's9': (0, 1e9)}; r.grup = grup
+r.Y = lambda t: 1580 if T['d03'][0] <= t < T['d03'][1] else 1420
 _j = r.judul; r.judul = lambda d, bar, al: _j(d, ['The Talent Shop', 'Part 3'], al)
 def frame(a):
     if a[1]: return r.frame(a)

@@ -1,0 +1,218 @@
+{
+ "_catatan": "TEMPLATE. Waktu overlay = detik video utama. Isi teks dari transkrip video kamu. Hapus blok 'gpx' kalau gak ada GPX.",
+ "base": "base.mp4",
+ "audio_src": "src.mp4",
+ "out": "out.mp4",
+ "hook": {
+  "clips": [
+   [
+    40.0,
+    41.3
+   ],
+   [
+    12.0,
+    13.65
+   ]
+  ],
+  "texts": [
+   [
+    "gravel ride · 50 km",
+    "MOMEN",
+    "PALING SERU."
+   ],
+   [
+    "gravel ride · 50 km",
+    "MOMEN",
+    "KEDUA."
+   ]
+  ]
+ },
+ "captions": [
+  [
+   0.0,
+   3.0,
+   "Hari ini gue sama si Toto mau gowes"
+  ],
+  [
+   3.0,
+   6.0,
+   "Isi amunisi dulu di minimarket"
+  ],
+  [
+   10.0,
+   12.5,
+   "Keluar, langsung ujan"
+  ],
+  [
+   20.0,
+   22.0,
+   "Sampai checkpoint 1"
+  ],
+  [
+   30.0,
+   33.0,
+   "Baru kilometer ke-20"
+  ],
+  [
+   45.0,
+   47.0,
+   "Sekian dulu, guys"
+  ],
+  [
+   47.5,
+   48.5,
+   "Dadah!"
+  ]
+ ],
+ "tapes": [
+  [
+   3.2,
+   6.0,
+   "ISI AMUNISI DULU",
+   "volt",
+   "ink",
+   64,
+   -2
+  ],
+  [
+   10.2,
+   12.6,
+   "LANGSUNG UJAN!",
+   "red",
+   "cream",
+   70,
+   2
+  ],
+  [
+   24.0,
+   26.5,
+   "BAN KENA KAWAT",
+   "red",
+   "cream",
+   70,
+   -3
+  ]
+ ],
+ "giants": [
+  [
+   30.0,
+   32.0,
+   "KM 20"
+  ]
+ ],
+ "route": {
+  "stops": [
+   "START",
+   "CP 1",
+   "CP 2",
+   "PULANG"
+  ],
+  "windows": [
+   [
+    0.3,
+    2.9,
+    0,
+    0.0,
+    0.0
+   ],
+   [
+    20.0,
+    22.4,
+    1,
+    0.0,
+    0.33
+   ],
+   [
+    34.0,
+    36.0,
+    2,
+    0.33,
+    0.66
+   ],
+   [
+    40.0,
+    42.0,
+    3,
+    0.66,
+    1.0
+   ]
+  ]
+ },
+ "follow": {
+  "start": 26.0,
+  "end": 31.0,
+  "handle": "@GRAVEL_CINDUL",
+  "label": "FOLLOW BUAT GOWES BERIKUTNYA"
+ },
+ "stat_cards": [
+  {
+   "start": 14.0,
+   "end": 17.0,
+   "label": "dari jam",
+   "rows": [
+    [
+     "0,00",
+     "km"
+    ],
+    [
+     "00:00",
+     "menit"
+    ]
+   ],
+   "dark": false
+  }
+ ],
+ "gpx": {
+  "ride_json": "ride.json",
+  "dur": 4.5,
+  "privacy_m": 600,
+  "show_elevation": false,
+  "stats": [
+   [
+    "JARAK",
+    "00,00",
+    "km"
+   ],
+   [
+    "WAKTU GERAK",
+    "0:00",
+    "jam"
+   ],
+   [
+    "RATA-RATA",
+    "00,0",
+    "km/j"
+   ],
+   [
+    "TOTAL WAKTU",
+    "0:00",
+    "jam"
+   ],
+   [
+    "HR AVG",
+    "000",
+    "bpm"
+   ],
+   [
+    "HR MAX",
+    "000",
+    "bpm"
+   ]
+  ],
+  "marks": [
+   [
+    900,
+    "NAMA TITIK",
+    "r"
+   ]
+  ]
+ },
+ "end": {
+  "dur": 3.0,
+  "label": "gravel ride · xx km",
+  "line1": "SAMPAI KILOMETER",
+  "line2": "BERIKUTNYA.",
+  "handle": "@GRAVEL_CINDUL",
+  "sub": "tiktok · instagram"
+ }
+}

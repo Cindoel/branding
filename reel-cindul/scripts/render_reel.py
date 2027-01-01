@@ -48,7 +48,7 @@ class Reel:
         self.TOTAL = self.HOOK + self.main + self.GPXS + self.END
         self.caps = [tuple(x) for x in cfg.get("captions", [])]
         self.tapes = [(a, b, tape(t, COLORS[bg], COLORS[fg], sz, ang)) for a, b, t, bg, fg, sz, ang in cfg.get("tapes", [])]
-        self.giants = [(a, b, giant(t)) for a, b, t in cfg.get("giants", [])]
+        self.giants = [(a, b, giant(t, width=COL_W)) for a, b, t in cfg.get("giants", [])]
         r = cfg.get("route", {})
         self.stops, self.ribbons = r.get("stops", []), r.get("windows", [])
         self.follow = cfg.get("follow")              # {"start","end","handle","label"}

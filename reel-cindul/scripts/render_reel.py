@@ -74,7 +74,8 @@ class Reel:
             acc += b - a
         lbl, l1, l2 = self.hook_texts[i]
         k = t - acc
-        base = hook_cover(img, lbl, l1, l2)
+        hk = self.c.get("hook", {})
+        base = hook_cover(img, lbl, l1, l2, hk.get("y", 300), 0.7, hk.get("max1", 230), hk.get("max2", 170))
         if i > 0 and k < 0.25:                    # klip ke-2: teks "slam" masuk
             plain = img.convert("RGBA"); plain.alpha_composite(self.hook_scrim)
             base = Image.blend(plain, base, clamp(k / 0.1))
@@ -97,7 +98,7 @@ class Reel:
         if fo and fo["start"] <= m <= fo["end"]:
             tap = fo["start"] + 1.5
             paste(base, follow_card(fo.get("handle", "@GRAVEL_CINDUL"), m >= tap, m >= tap + 0.5,
-                                    fo.get("label", "FOLLOW BUAT GOWES BERIKUTNYA")),
+                                    fo.get("label", "FOLLOW BUAT GOWES BERIKUTNYA"), tuple(fo.get("platforms", ["TIKTOK", "INSTAGRAM"]))),
                   CX, 380, "mt", pop(m - tap) if tap <= m < tap + 0.22 else 1, fade(m, fo["start"], fo["end"]))
         for sc in self.cards:
             if sc["start"] <= m <= sc["end"]:
@@ -105,10 +106,12 @@ class Reel:
                 paste(base, card, CX, 360, "mt", 1, fade(m, sc["start"], sc["end"]))
         tp = next((tp for tp in self.tapes if tp[0] <= m <= tp[1]), None)
         if tp:
-            paste(base, tp[2], CX, 1390, "mm", pop(m - tp[0]), fade(m, tp[0], tp[1], 0.08))
+            paste(base, tp[2], CX, self.c.get("tape_y", 1390), "mm", pop(m - tp[0]), fade(m, tp[0], tp[1], 0.08))
         c = caption_at(self.caps, m)
         if c is not None:
-            paste(base, c, CX, 1250 if tp else 1190, "mm")
+            cy = self.c.get("caption_y_tape", 1250) if tp else self.c.get("caption_y", 1190)
+            cy = next((w_[2] for w_ in self.c.get("caption_y_windows", []) if w_[0] <= m <= w_[1]), cy)
+            paste(base, c, CX, cy, "mm")
         return base
 
     def frame(self, img, t):

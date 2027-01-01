@@ -276,14 +276,17 @@ def ribbon(stops, p, focus=None, title="RUTE HARI INI"):
 
 
 # ---------- kartu ----------
-def follow_card(handle="@GRAVEL_CINDUL", tap_tt=False, tap_ig=False, label="FOLLOW BUAT GOWES BERIKUTNYA"):
+def follow_card(handle="@GRAVEL_CINDUL", tap_tt=False, tap_ig=False, label="FOLLOW BUAT GOWES BERIKUTNYA",
+                platforms=("TIKTOK", "INSTAGRAM")):
     """kartu follow cream: tombol Follow -> Following (animasi tap)"""
-    w, h = COL_W, 300
+    allrows = {"TIKTOK": ("TIKTOK", tap_tt, (254, 44, 85), (230, 230, 230)),
+               "INSTAGRAM": ("INSTAGRAM", tap_ig if "TIKTOK" in platforms else tap_tt, (0, 149, 246), (239, 239, 239))}
+    rows = [allrows[p_] for p_ in platforms]
+    w, h = COL_W, 176 + 62 * len(rows)
     im = Image.new("RGBA", (w, h), CREAM + (255,))
     d = ImageDraw.Draw(im)
     d.text((32, 26), label, font=font("inter_b", 24), fill=GREY)
     d.text((32, 58), handle, font=font("anton", 80), fill=INK)
-    rows = [("TIKTOK", tap_tt, (254, 44, 85), (230, 230, 230)), ("INSTAGRAM", tap_ig, (0, 149, 246), (239, 239, 239))]
     for i, (name, tap, c_on, c_off) in enumerate(rows):
         y = 172 + i * 62
         d.text((32, y + 8), name, font=font("inter_b", 30), fill=INK)
@@ -312,13 +315,13 @@ def stat_card(label, rows, p=1.0, dark=False):
 
 
 # ---------- cover / hook (gaya Tebing 125) ----------
-def hook_cover(img, label, line1, line2, y=300, scrim=0.7):
+def hook_cover(img, label, line1, line2, y=300, scrim=0.7, max1=230, max2=170):
     """frame pertama = cover. Label micro di tengah, baris 1 Anton VOLT besar, baris 2 Anton cream di bawahnya"""
     base = img.convert("RGBA")
     base.alpha_composite(top_scrim(scrim, 900))
     sh = lambda im: shadow(im, blur=14, offset=(0, 6), alpha=170)
-    a = sh(anton(line1, width=COL_W, fill=VOLT, max_size=230))
-    b = sh(anton(line2, width=COL_W, max_size=170))
+    a = sh(anton(line1, width=COL_W, fill=VOLT, max_size=max1))
+    b = sh(anton(line2, width=COL_W, max_size=max2))
     paste(base, sh(micro(label, size=28)), CX, y, "mt")
     paste(base, a, CX, y + 45, "mt")
     paste(base, b, CX, y + 45 + a.height - 40, "mt")
